@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Του νεκρού αδελφού – Δομημένη δραστηριότητα</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --bg-card: #ffffff;
+      --accent: #8b0000;
+      --accent-soft: #f2d7d5;
+      --border: #dddddd;
+      --border-strong: #b71c1c;
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-strong: 0 6px 18px rgba(0, 0, 0, 0.16);
+      --text-main: #222222;
+      --text-muted: #555555;
+      --step-dot: #cccccc;
+      --step-dot-active: #8b0000;
+      --info-bg: #e3f2fd;
+      --info-border: #90caf9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fbe9e7 0, #f5f5f5 45%, #f5f5f5 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1.5rem 1rem 0.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0.2rem 0 0.4rem;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      height: 64px;
+      width: auto;
+      display: block;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 1.2rem 1.2rem 1rem;
+      margin: 0 0 1.3rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.3rem;
+      color: #4a148c;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      margin: 0.4rem 0 0.3rem;
+    }
+
+    p {
+      margin: 0.2rem 0 0.35rem;
+    }
+
+    .card p {
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      box-shadow: none;
+    }
+
+    button.small {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    button.secondary:not(:disabled):hover {
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .role-box {
+      background: #fff7f5;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #ffe0dc;
+      font-size: 0.9rem;
+    }
+
+    .role-box.creon {
+      background: #f3f5ff;
+      border-color: #d6dcff;
+    }
+
+    .role-box.judges {
+      background: #f1f8e9;
+      border-color: #c5e1a5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .badge.red {
+      background: #ffcdd2;
+      color: #b71c1c;
+    }
+
+    .badge.blue {
+      background: #bbdefb;
+      color: #0d47a1;
+    }
+
+    textarea,
+    input[type="number"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 0.2rem;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    /* Κάρτες επιχειρημάτων */
+    .arg-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #fafafa;
+    }
+
+    .arg-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    .vote-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.6rem;
+      margin: 0.6rem 0;
+    }
+
+    .vote-box {
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .vote-box strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .vote-results {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      background: #fff8e1;
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #ffe082;
+    }
+
+    .bar-chart {
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .bar-label {
+      width: 95px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #eeeeee;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff8a80, #c62828);
+      transition: width 0.3s ease;
+    }
+
+    .bar-value {
+      width: 52px;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-indicator {
+      margin: 0.7rem auto 0.3rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--step-dot);
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .step-dot.active {
+      background: var(--step-dot-active);
+      transform: scale(1.1);
+    }
+
+    .step-dot:hover {
+      transform: scale(1.15);
+    }
+
+    .timer-display {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0.15rem 0 0.3rem;
+      letter-spacing: 0.08em;
+    }
+
+    .timer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .timer-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .inline-inputs {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .inline-inputs label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .inline-inputs input {
+      width: 70px;
+    }
+
+    .speaker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .speaker-label span {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .rubric-table {
+      display: grid;
+      grid-template-columns: 1.2fr 0.6fr 0.6fr;
+      gap: 0.2rem;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    .rubric-row {
+      display: contents;
+    }
+
+    .rubric-row > div {
+      padding: 0.3rem 0.4rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .rubric-row.header > div {
+      font-weight: 600;
+      background: #fbe9e7;
+      border-bottom-color: #ffccbc;
+    }
+
+    .rubric-label {
+      font-weight: 500;
+    }
+
+    .rubric-col-label {
+      text-align: center;
+    }
+
+    .rubric-input {
+      width: 100%;
+      text-align: center;
+    }
+
+    .rubric-summary {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      background: #f1f8e9;
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #c5e1a5;
+    }
+
+    .rubric-bar {
+      margin-top: 0.4rem;
+      height: 12px;
+      background: #eeeeee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rubric-bar-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #81c784, #2e7d32);
+      transition: width 0.3s ease;
+    }
+
+    .scenario {
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      padding: 0.4rem 0.6rem;
+      background: #fafafa;
+      font-size: 0.9rem;
+    }
+
+    .scenario summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scenario summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .scenario[open] {
+      background: #fffde7;
+      border-color: #fff59d;
+    }
+
+    .scenario-description {
+      margin-top: 0.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .scenario-notes textarea {
+      min-height: 80px;
+    }
+
+    .phrase-bank {
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+      font-size: 0.85rem;
+      margin: 0.5rem 0 0.8rem;
+      text-align: justify;
+    }
+
+    .phrase-bank ul {
+      margin: 0.2rem 0 0.4rem 1.1rem;
+      padding-left: 0;
+    }
+
+    .phrase-bank li {
+      margin-bottom: 0.15rem;
+    }
+
+    .poll-block {
+      background: #fafafa;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      margin: 0.5rem 0;
+    }
+
+    .likert-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      align-items: center;
+      margin-top: 0.3rem;
+    }
+
+    .likert-row > span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-right: 0.3rem;
+    }
+
+    .likert-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+      gap: 0.1rem;
+    }
+
+    .likert-col input {
+      width: 56px;
+      text-align: center;
+    }
+
+    #citizen-sliders {
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    .range-row {
+      margin-bottom: 0.3rem;
+    }
+
+    .range-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .range-row span:last-child {
+      font-variant-numeric: tabular-nums;
+      min-width: 26px;
+      text-align: right;
+      color: var(--text-main);
+    }
+
+    .range-row input[type="range"] {
+      width: 100%;
+    }
+
+    textarea#class-summary {
+      min-height: 90px;
+      margin-top: 0.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.8rem 1rem 1.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1rem 0.8rem 0.9rem;
+      }
+
+      header h1 {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      header {
+        text-align: left;
+        padding-bottom: 0;
+      }
+      main {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        padding: 0;
+        margin-bottom: 0.6rem;
+      }
+      .step {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .step-indicator {
+        display: none;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="site-logo">
+    <h1>Του νεκρού αδελφού – Μάνα vs Κωσταντής</h1>
+  </div>
+  <p>Δομημένη δραστηριότητα για όρκο, οικογένεια, ξενιτιά και όρια ζωής και θανάτου</p>
+  <div class="step-indicator" id="stepIndicator"></div>
+</header>
+
+<main>
+  <!-- Βήμα 1 – Εισαγωγή -->
+  <section class="card step active">
+    <h2>Βήμα 1: Εισαγωγή</h2>
+    <p>
+      Θα δουλέψουμε πάνω στο δημοτικό τραγούδι <strong>«Του νεκρού αδελφού»</strong> μέσα από μια οργανωμένη
+      αντιπαράθεση ανάμεσα στη στάση της <strong>μάνας</strong> και στη στάση του <strong>Κωσταντή</strong>.
+    </p>
+    <p>
+      Θα σκεφτείτε τι σημαίνει για εσάς <strong>να κρατάω τον λόγο μου</strong>, πώς βιώνονται η <strong>ξενιτιά</strong> και η
+      <strong>απώλεια</strong> μέσα στην οικογένεια και μέχρι πού μπορεί να φτάσει η αγάπη, ο φόβος και η αγωνία ενός γονιού.
+      Θα χωριστούμε σε ομάδες, θα προετοιμάσετε επιχειρήματα και στο τέλος θα δούμε αν και πόσο άλλαξε η ματιά σας
+      πάνω στα πρόσωπα του τραγουδιού.
+    </p>
+    <p>
+      Σκοπός δεν είναι να «κερδίσει» κάποιος, αλλά να μάθουμε να ακούμε ο ένας τον άλλον,
+      να επιχειρηματολογούμε με βάση το κείμενο και να συνδέουμε το τραγούδι με τις δικές μας εμπειρίες
+      και αξίες στην οικογένεια και στις σχέσεις μας.
+    </p>
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" disabled>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Έναρξη ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Προ-ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 2: Αρχική ψηφοφορία</h2>
+    <p>
+      Πριν ξεκινήσει το debate, η τάξη τοποθετείται αυθόρμητα στο ερώτημα:
+    </p>
+    <p><strong>«Ποια στάση νιώθεις πιο κοντά σε αυτό που θεωρείς σωστό και δίκαιο;»</strong></p>
+    <p class="muted">
+      Οι μαθητές/τριες ψηφίζουν με ανάταση χεριού και ο/η καθηγητής/τρια σημειώνει
+      πόσα χέρια σηκώθηκαν σε κάθε επιλογή.
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Υπέρ της στάσης της μάνας</strong>
+        <input type="number" id="pre-antigone" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Υπέρ της στάσης του Κωσταντή</strong>
+        <input type="number" id="pre-creon" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δε μπορώ να αποφασίσω / καταλαβαίνω και τους δύο</strong>
+        <input type="number" id="pre-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculatePreVote()">Υπολογισμός &amp; γράφημα</button>
+
+    <div id="pre-results" class="vote-results"></div>
+    <div id="pre-chart" class="bar-chart"></div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Ομάδες & Ρόλοι -->
+  <section class="card step">
+    <h2>Βήμα 3: Ομάδες &amp; ρόλοι</h2>
+    <p>
+      Η τάξη χωρίζεται σε δύο βασικές ομάδες και, αν το επιθυμείτε,
+      σε μια τρίτη ομάδα κριτών/τριών / παρατηρητών/τριών.
+    </p>
+
+    <div class="grid-2">
+      <div class="role-box">
+        <div class="badge">🧕 Ομάδα Μάνας</div>
+        <p>
+          Υπερασπίζεται τη στάση της <strong>μάνας</strong> στο τραγούδι:
+          την ανάγκη της να <strong>προστατεύσει</strong> την Αρετή,
+          τον <strong>φόβο</strong> της για τον γάμο «στα ξένα»,
+          τον <strong>πόνο</strong> και την <strong>απελπισία</strong> που την οδηγούν σε βαριές κατάρες
+          και την αίσθηση ότι ο Κωσταντής δεν τήρησε την υπόσχεσή του.
+        </p>
+      </div>
+      <div class="role-box creon">
+        <div class="badge red">🧔 Ομάδα Κωσταντή</div>
+        <p>
+          Υπερασπίζεται τη στάση του <strong>Κωσταντή</strong>:
+          την αξία του <strong>όρκου</strong> και του «λόγου τιμής»,
+          την προσπάθειά του να <strong>φροντίσει</strong> για το μέλλον της Αρετής,
+          την <strong>ευθύνη</strong> που αναλαμβάνει, ακόμη και μετά τον θάνατό του,
+          και το γεγονός ότι σηκώνεται από τον τάφο για να κρατήσει την υπόσχεσή του προς τη μάνα.
+        </p>
+      </div>
+      <div class="role-box judges">
+        <div class="badge.blue">⚖️ Κριτές – Παρατηρητές/τριες</div>
+        <p>
+          Παρακολουθούν τη συζήτηση, σημειώνουν τα πιο πειστικά επιχειρήματα από κάθε ομάδα
+          και ελέγχουν αν τηρούνται οι κανόνες σεβασμού στον αντίλογο.
+          Ιδιαίτερα, προσέχουν ποια επιχειρήματα στηρίζονται σε <strong>συγκεκριμένους στίχους</strong> του τραγουδιού.
+        </p>
+      </div>
+    </div>
+
+    <p class="muted">
+      Μπορείτε να σημειώσετε εδώ πώς κατανεμήθηκαν οι μαθητές/τριες (προαιρετικό):
+    </p>
+    <textarea id="roles-notes" placeholder="Σύντομη σημείωση για τη σύνθεση των ομάδων..."></textarea>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Τράπεζα επιχειρημάτων -->
+  <section class="card step">
+    <h2>Βήμα 4: Τράπεζα επιχειρημάτων</h2>
+    <p>
+      Οι ομάδες προετοιμάζουν 3–5 βασικά επιχειρήματα. Κάθε πλαίσιο επιχειρήματος έχει τρία μέρη:
+      <strong>σύντομη διατύπωση</strong>, <strong>στήριξη από το κείμενο</strong> και <strong>σύνδεση με σήμερα</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>🧕 Επιχειρήματα Μάνας</h3>
+        <div id="antigone-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('antigone')">➕ Προσθήκη επιχειρήματος</button>
+        <p class="muted">
+          Κάθε πάτημα δημιουργεί νέο πλαίσιο: «Επιχείρημα 1», «Επιχείρημα 2» κτλ.
+        </p>
+      </div>
+      <div>
+        <h3>🧔 Επιχειρήματα Κωσταντή</h3>
+        <div id="creon-arguments"></div>
+        <button class="small no-print" type="button" onclick="addArgumentCard('creon')">➕ Προσθήκη επιχειρήματος</button>
+        <p class="muted">
+          Η ίδια δομή: διατύπωση – χωρίο/παραφράση – σύνδεση με σημερινά βιώματα.
+        </p>
+      </div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printArguments()">🖨️ Αποθήκευση / Εκτύπωση επιχειρημάτων σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Σύγχρονα διλήμματα ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Σύγχρονα διλήμματα -->
+  <section class="card step">
+    <h2>Βήμα 5: Σύγχρονα διλήμματα υπόσχεσης και οικογένειας</h2>
+    <p>
+      Στο τραγούδι, ο όρκος του Κωσταντή και οι κατάρες της μάνας δείχνουν πόσο δύσκολο είναι μερικές φορές
+      να κρατήσεις μια υπόσχεση και πόσο βαριές μπορούν να γίνουν οι οικογενειακές προσδοκίες.
+    </p>
+    <p>
+      Εδώ θα δούμε <strong>σύγχρονα σενάρια</strong>, όπου συγκρούονται:
+      η επιθυμία να είμαι συνεπής σε αυτό που υποσχέθηκα, η ανάγκη να προστατεύσω τον εαυτό μου ή κάποιον άλλον
+      και οι πιέσεις / προσδοκίες της οικογένειας.
+      Επιλέξτε 1–2 από τα σενάρια και συζητήστε:
+      <em>τι είναι «σωστό»; ποιος/ποια είναι πιο κοντά στη δική σας στάση; πώς θα έβλεπαν το σενάριο η μάνα και ο Κωσταντής;</em>
+    </p>
+
+    <button id="phrase-bank-toggle" class="small secondary no-print" type="button" onclick="togglePhraseBank()">
+      🗣️ Φράσεις για διατύπωση επιχειρημάτων
+    </button>
+
+    <div id="phrase-bank" class="phrase-bank no-print" style="display:none;">
+      <h4>Φράσεις υπέρ της τήρησης της υπόσχεσης</h4>
+      <ul>
+        <li>«Όταν δίνω τον λόγο μου, νιώθω ότι πρέπει να τον κρατήσω, ακόμη κι αν δυσκολεύομαι.»</li>
+        <li>«Οι σχέσεις βασίζονται στην εμπιστοσύνη· αν σπάσει, δύσκολα ξαναχτίζεται.»</li>
+        <li>«Κάποιες υποσχέσεις είναι τόσο σοβαρές που μας συνοδεύουν για μια ζωή.»</li>
+      </ul>
+
+      <h4>Φράσεις υπέρ της προστασίας και της ευελιξίας</h4>
+      <ul>
+        <li>«Μερικές φορές είναι πιο υπεύθυνο να αλλάξω μια υπόσχεση, αν οι συνθήκες έχουν αλλάξει τελείως.»</li>
+        <li>«Δεν είναι δίκαιο να κρατάω μια υπόσχεση που με καταστρέφει ή κάνει κακό σε άλλους.»</li>
+        <li>«Οι γονείς έχουν δικαίωμα να ανησυχούν, αλλά όχι να μας κρατούν “δεμένους/ες” με ενοχές.»</li>
+      </ul>
+
+      <h4>Ουδέτερες / συνθετικές φράσεις</h4>
+      <ul>
+        <li>«Πρέπει να ζυγίζουμε και την υπόσχεση και τις νέες συνθήκες.»</li>
+        <li>«Η αγάπη μπορεί να εκφράζεται και με υπερβολές. Το δύσκολο είναι να βρούμε μέτρο.»</li>
+        <li>«Τι είναι χειρότερο; Να προδώσω μια υπόσχεση ή να προδώσω τον εαυτό μου;»</li>
+      </ul>
+    </div>
+
+    <!-- Σενάριο 1 -->
+    <details class="scenario" data-antigone-id="scenario1-antigone" data-creon-id="scenario1-creon">
+      <summary>🌍 Σενάριο 1 – Σπουδές στο εξωτερικό</summary>
+      <p class="scenario-description">
+        Ένας/Μια μαθητής/τρια της Γ΄ Λυκείου έχει δεχτεί πρόταση για υποτροφία στο εξωτερικό.
+        Από μικρός/μικρή έλεγε στη μητέρα του/της ότι «δε θα την αφήσει ποτέ μόνη της».
+        Τώρα η μητέρα του/της αρνείται να τον/την αφήσει να φύγει και του/της θυμίζει συνεχώς αυτό που είχε υποσχεθεί.
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Μάνας</h4>
+          <textarea id="scenario1-antigone" placeholder="Πώς θα έβλεπε η μάνα αυτό το σενάριο;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κωσταντή</h4>
+          <textarea id="scenario1-creon" placeholder="Πώς θα το έβλεπε ο Κωσταντής, με βάση την υπόσχεση και την ευθύνη;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 2 -->
+    <details class="scenario" data-antigone-id="scenario2-antigone" data-creon-id="scenario2-creon">
+      <summary>👨‍👧 Σενάριο 2 – Υπόσχεση σε μικρότερο/η</summary>
+      <p class="scenario-description">
+        Ένας/Μια μεγαλύτερος/η αδελφός/ή έχει υποσχεθεί στον/στην μικρότερο/η ότι θα πάει στην αποφοίτησή του/της.
+        Την ίδια μέρα, προκύπτει μια σημαντική συνέντευξη για δουλειά ή σπουδές σε άλλη πόλη.
+        Η οικογένεια λέει: «Μη μας ντροπιάσεις, πρώτα η υπόσχεση».
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Μάνας</h4>
+          <textarea id="scenario2-antigone" placeholder="Πώς θα το έβλεπε η μάνα; Τι θα φοβόταν περισσότερο;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κωσταντή</h4>
+          <textarea id="scenario2-creon" placeholder="Πώς θα το έβλεπε ο Κωσταντής, ισορροπώντας ανάμεσα σε υπόσχεση και μέλλον;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 3 -->
+    <details class="scenario" data-antigone-id="scenario3-antigone" data-creon-id="scenario3-creon">
+      <summary>🤐 Σενάριο 3 – Μυστικό που πληγώνει</summary>
+      <p class="scenario-description">
+        Μια φίλη σάς λέει ένα μυστικό και σας βάζει να υποσχεθείτε ότι «δεν θα το πείτε σε κανέναν».
+        Σιγά σιγά καταλαβαίνετε ότι το μυστικό αυτό την βάζει σε κίνδυνο (ψυχικό ή σωματικό).
+      </p>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Μάνας</h4>
+          <textarea id="scenario3-antigone" placeholder="Πώς θα αντιδρούσε η μάνα; Θα έβαζε πάνω απ’ όλα την ασφάλεια ή την υπόσχεση;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κωσταντή</h4>
+          <textarea id="scenario3-creon" placeholder="Πώς θα το έβλεπε ο Κωσταντής, που είναι δεμένος με τον όρκο αλλά νοιάζεται και για το καλό του άλλου;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <!-- Σενάριο 4 -->
+    <details class="scenario" data-antigone-id="scenario4-antigone" data-creon-id="scenario4-creon">
+      <summary>✏️ Σενάριο 4 – Σενάριο που προτείνει η τάξη</summary>
+      <p class="scenario-description">
+        Εδώ μπορείτε να γράψετε ένα δικό σας σενάριο, όπου μια υπόσχεση συγκρούεται με κάτι που αλλάζει στη ζωή ή στην οικογένεια.
+      </p>
+      <textarea id="scenario4-description" placeholder="Περιγράψτε σύντομα το σενάριο που προτείνει η τάξη..."></textarea>
+      <div class="grid-2 scenario-notes">
+        <div>
+          <h4>Οπτική Μάνας</h4>
+          <textarea id="scenario4-antigone" placeholder="Πώς θα το έβλεπε η μάνα στο τραγούδι;"></textarea>
+        </div>
+        <div>
+          <h4>Οπτική Κωσταντή</h4>
+          <textarea id="scenario4-creon" placeholder="Πώς θα το έβλεπε ο Κωσταντής;"></textarea>
+        </div>
+      </div>
+    </details>
+
+    <div class="btn-row no-print" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printScenarios()">🖨️ Αποθήκευση / Εκτύπωση σεναρίων σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Debate &amp; χρονόμετρο ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Debate -->
+  <section class="card step">
+    <h2>Βήμα 6: Debate «Μάνα vs Κωσταντής»</h2>
+    <p>
+      Ακολουθεί το debate σε 2–3 γύρους (βασικά επιχειρήματα, ανταπάντηση, καταληκτική δήλωση).
+      Ο χρόνος του/της κάθε ομιλητή/τριας ρυθμίζεται από το χρονόμετρο.
+    </p>
+
+    <h3>Χρονόμετρο</h3>
+    <div class="inline-inputs">
+      <label for="timer-minutes" class="muted">Λεπτά:</label>
+      <input type="number" id="timer-minutes" min="0" value="3">
+      <label for="timer-seconds" class="muted">Δευτ.:</label>
+      <input type="number" id="timer-seconds" min="0" max="59" value="0">
+    </div>
+
+    <div class="timer-container">
+      <div class="speaker-label">
+        <span>Τώρα μιλά:</span>
+        <select id="speaker-select">
+          <option value="Μάνα">🧕 Μάνα</option>
+          <option value="Κωσταντής">🧔 Κωσταντής</option>
+        </select>
+      </div>
+      <div class="timer-display" id="timer-display">03:00</div>
+      <div class="timer-controls">
+        <button class="small" type="button" onclick="startTimer()">▶ Έναρξη</button>
+        <button class="small secondary" type="button" onclick="pauseTimer()">⏸ Παύση</button>
+        <button class="small secondary" type="button" onclick="resetTimer()">⏹ Επαναφορά</button>
+      </div>
+      <div class="timer-status" id="timer-status">Έτοιμο για έναρξη.</div>
+    </div>
+
+    <h3>Rubric κριτών/τριών</h3>
+    <p class="muted">
+      Οι κριτές/τριες βάζουν 1–4 σε κάθε κριτήριο και για τις δύο πλευρές.
+    </p>
+
+    <div class="rubric-table">
+      <div class="rubric-row header">
+        <div>Κριτήριο</div>
+        <div class="rubric-col-label">🧕 Μάνα (1–4)</div>
+        <div class="rubric-col-label">🧔 Κωσταντής (1–4)</div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Χρησιμοποίησε η ομάδα συγκεκριμένα χωρία ή στοιχεία από το κείμενο;</div>
+        <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-1"></div>
+        <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-1"></div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Σύνδεσε τα επιχειρήματα με τη σημερινή πραγματικότητα;</div>
+        <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-2"></div>
+        <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-2"></div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Τήρησε τους κανόνες σεβασμού απέναντι στον αντίλογο;</div>
+        <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-3"></div>
+        <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-3"></div>
+      </div>
+
+      <div class="rubric-row">
+        <div class="rubric-label">Διατύπωσε σαφές συμπέρασμα / μήνυμα;</div>
+        <div><input class="rubric-input rubric-input-antigone" type="number" min="1" max="4" id="rubric-antigone-4"></div>
+        <div><input class="rubric-input rubric-input-creon" type="number" min="1" max="4" id="rubric-creon-4"></div>
+      </div>
+    </div>
+
+    <div class="rubric-summary" id="rubric-summary">
+      <strong>Σύνοψη rubric:</strong>
+      <span class="muted">Δεν έχουν καταχωριστεί ακόμη βαθμολογίες.</span>
+    </div>
+    <div class="rubric-bar">
+      <div class="rubric-bar-fill" id="rubric-bar-fill"></div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:0.7rem;">
+      <button class="small" type="button" onclick="updateRubricSummary()">🔍 Υπολογισμός συνολικής βαθμολογίας</button>
+      <button class="small secondary" type="button" onclick="printRound()">🖨️ Εκτύπωση μόνο rubric</button>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Τελική ψηφοφορία ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 7 – Τελική ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 7: Τελική ψηφοφορία &amp; σύγκριση</h2>
+    <p>
+      Μετά το debate, η τάξη ψηφίζει ξανά για το ίδιο ερώτημα.
+      Συγκρίνετε την εικόνα «πριν» και «μετά».
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Υπέρ της στάσης της μάνας (μετά)</strong>
+        <input type="number" id="post-antigone" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Υπέρ της στάσης του Κωσταντή (μετά)</strong>
+        <input type="number" id="post-creon" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δε μπορώ να αποφασίσω / καταλαβαίνω και τους δύο (μετά)</strong>
+        <input type="number" id="post-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="calculatePostVote()">Υπολογισμός &amp; σύγκριση</button>
+
+    <div id="post-results" class="vote-results"></div>
+    <div id="post-chart" class="bar-chart"></div>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Υπόσχεση, οικογένεια &amp; αποφάσεις ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 8 – Προφίλ & συμπέρασμα -->
+  <section class="card step">
+    <h2>Βήμα 8: Υπόσχεση, οικογένεια &amp; συλλογικό συμπέρασμα</h2>
+    <p>
+      Πρώτα καταγράφετε τις απαντήσεις της τάξης σε 4 δηλώσεις (κλίμακα 1–5)
+      σχετικά με την υπόσχεση, τον ρόλο της οικογένειας και τις δύσκολες αποφάσεις.
+      Στη συνέχεια, υπολογίζεται ένα μικρό «προφίλ» της τάξης και ενημερώνονται αυτόματα οι δείκτες.
+    </p>
+
+    <h3>Μικρό ερωτηματολόγιο (κλίμακα 1–5)</h3>
+    <p class="muted">
+      1 = Διαφωνώ απόλυτα, 2 = Μάλλον διαφωνώ, 3 = Ούτε συμφωνώ ούτε διαφωνώ,
+      4 = Μάλλον συμφωνώ, 5 = Συμφωνώ απόλυτα.
+      Για κάθε δήλωση σημειώστε πόσοι/πόσες μαθητές/τριες διάλεξαν τον κάθε αριθμό.
+    </p>
+
+    <!-- Δήλωση 1 -->
+    <div class="poll-block">
+      <strong>1. Αξία της υπόσχεσης</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Όταν δίνω μια σοβαρή υπόσχεση σε κάποιον δικό μου άνθρωπο, νιώθω ότι πρέπει να την κρατήσω,
+        ακόμη κι αν οι συνθήκες αλλάξουν πολύ.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="law-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="law-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="law-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="law-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="law-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 2 -->
+    <div class="poll-block">
+      <strong>2. Ο ρόλος της οικογένειας στις μεγάλες αποφάσεις</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Πιστεύω ότι σε αποφάσεις που αλλάζουν τη ζωή μου (σπουδές, δουλειά, μετανάστευση)
+        η γνώμη της οικογένειας πρέπει να μετράει πολύ, ακόμη κι αν εγώ βλέπω τα πράγματα αλλιώς.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="conscience-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="conscience-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="conscience-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="conscience-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="conscience-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 3 -->
+    <div class="poll-block">
+      <strong>3. Αγάπη και γονεϊκή υπερβολή</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Νιώθω ότι η αγάπη των γονιών μπορεί μερικές φορές να γίνεται υπερβολική ή πιεστική,
+        ακόμη κι αν ξεκινά από καλή πρόθεση.»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="resistance-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="resistance-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="resistance-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="resistance-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="resistance-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <!-- Δήλωση 4 -->
+    <div class="poll-block">
+      <strong>4. Φόβος και ενοχές στις οικογενειακές συγκρούσεις</strong>
+      <p class="muted">
+        <strong>Δήλωση: «Νιώθω ότι στις οικογενειακές συγκρούσεις παίζουν μεγάλο ρόλο ο φόβος και οι τύψεις (ενοχές).»</strong>
+      </p>
+      <div class="likert-row">
+        <span class="muted">Πλήθος απαντήσεων:</span>
+        <label class="likert-col">
+          <span>1</span>
+          <input type="number" id="rights-1" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>2</span>
+          <input type="number" id="rights-2" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>3</span>
+          <input type="number" id="rights-3" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>4</span>
+          <input type="number" id="rights-4" min="0" value="0">
+        </label>
+        <label class="likert-col">
+          <span>5</span>
+          <input type="number" id="rights-5" min="0" value="0">
+        </label>
+      </div>
+    </div>
+
+    <button class="small no-print" type="button" onclick="computeCitizenPoll()">📊 Υπολογισμός μικρού προφίλ της τάξης από τις απαντήσεις</button>
+    <div id="poll-results" class="muted" style="margin-top:0.4rem;"></div>
+
+    <hr style="margin:1rem 0; border:none; border-top:1px dashed var(--border);">
+
+    <p>
+      Μετά τον υπολογισμό, μπορείτε, αν θέλετε, να τροποποιήσετε λίγο τους δείκτες
+      ώστε να αποτυπώνουν και τη συζήτηση που προηγήθηκε.
+    </p>
+
+    <div id="citizen-sliders">
+      <div class="range-row">
+        <label>
+          <span>Αξία που δίνει η τάξη στην τήρηση μιας σοβαρής υπόσχεσης</span>
+          <span id="val-law">50</span>
+        </label>
+        <input type="range" id="range-law" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Πόσο μετρά για την τάξη η γνώμη της οικογένειας στις μεγάλες αποφάσεις</span>
+          <span id="val-conscience">50</span>
+        </label>
+        <input type="range" id="range-conscience" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Βαθμός στον οποίο η αγάπη των γονιών βιώνεται ως υπερβολική ή πιεστική</span>
+          <span id="val-resistance">50</span>
+        </label>
+        <input type="range" id="range-resistance" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+      <div class="range-row">
+        <label>
+          <span>Ένταση με την οποία ο φόβος και οι ενοχές επηρεάζουν τις οικογενειακές συγκρούσεις</span>
+          <span id="val-rights">50</span>
+        </label>
+        <input type="range" id="range-rights" min="0" max="100" value="50" oninput="updateCitizenProfile()">
+      </div>
+    </div>
+
+    <div id="citizen-summary" class="card" style="margin-top:0.7rem; padding:0.7rem 0.8rem; border-style:dashed;">
+      <p class="muted">
+        Εδώ θα εμφανίζεται μια λεκτική σύνοψη του μικρού προφίλ της τάξης
+        για την υπόσχεση, την οικογένεια και τις δύσκολες αποφάσεις.
+      </p>
+    </div>
+
+    <h3>Συλλογικό συμπέρασμα της τάξης</h3>
+    <textarea id="class-summary" placeholder="2–3 προτάσεις: τι μάθαμε από τη σύγκρουση ανάμεσα στη μάνα και τον Κωσταντή; 
+Τι κρατάμε για την υπόσχεση, την οικογένεια και τις δύσκολες αποφάσεις μας;"></textarea>
+
+    <button class="small no-print" type="button" onclick="printResults()">🖨️ Αποθήκευση / Εκτύπωση αποτελεσμάτων σε PDF</button>
+
+    <div class="btn-row no-print">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="secondary" type="button" onclick="goToStep(0)">⬅ Επιστροφή στην αρχή</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="print-summary"></div>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // --- Πλοήγηση βημάτων ---
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const stepIndicator = document.getElementById('stepIndicator');
+  let currentStep = 0;
+
+  function buildStepDots() {
+    stepIndicator.innerHTML = '';
+    steps.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.className = 'step-dot' + (index === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goToStep(index));
+      stepIndicator.appendChild(dot);
+    });
+  }
+
+  function updateStepDots() {
+    const dots = stepIndicator.querySelectorAll('.step-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentStep);
+    });
+  }
+
+  function showStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === index);
+    });
+    currentStep = index;
+    updateStepDots();
+  }
+
+  function goToStep(index) {
+    showStep(index);
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('[data-next]')) {
+      e.preventDefault();
+      showStep(currentStep + 1);
+    } else if (e.target.matches('[data-prev]')) {
+      e.preventDefault();
+      showStep(currentStep - 1);
+    }
+  });
+
+  buildStepDots();
+
+  // --- Προ-ψηφοφορία & τελική ψηφοφορία ---
+  let preVote = { antigone: 0, creon: 0, unsure: 0 };
+
+  function calculatePreVote() {
+    const a = parseInt(document.getElementById('pre-antigone').value) || 0;
+    const c = parseInt(document.getElementById('pre-creon').value) || 0;
+       const u = parseInt(document.getElementById('pre-unsure').value) || 0;
+    const total = a + c + u;
+
+    preVote = { antigone: a, creon: c, unsure: u };
+
+    const resEl = document.getElementById('pre-results');
+    const chartEl = document.getElementById('pre-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pa = ((a / total) * 100).toFixed(1);
+    const pc = ((c / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Στάση μάνας: <strong>${a}</strong> (${pa}%), ` +
+      `Στάση Κωσταντή: <strong>${c}</strong> (${pc}%), ` +
+      `Διχασμένοι/ες: <strong>${u}</strong> (${pu}%).`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Στάση μάνας', pa, 'antigone'));
+    chartEl.appendChild(makeBarRow('Στάση Κωσταντή', pc, 'creon'));
+    chartEl.appendChild(makeBarRow('Διχασμένοι/ες', pu, 'unsure'));
+  }
+
+  function calculatePostVote() {
+    const a = parseInt(document.getElementById('post-antigone').value) || 0;
+    const c = parseInt(document.getElementById('post-creon').value) || 0;
+    const u = parseInt(document.getElementById('post-unsure').value) || 0;
+    const total = a + c + u;
+
+    const resEl = document.getElementById('post-results');
+    const chartEl = document.getElementById('post-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pa = ((a / total) * 100).toFixed(1);
+    const pc = ((c / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    const diffA = a - preVote.antigone;
+    const diffC = c - preVote.creon;
+    const diffU = u - preVote.unsure;
+
+    function diffText(v) {
+      if (v > 0) return `(+${v})`;
+      if (v < 0) return `(${v})`;
+      return '(καμία μεταβολή)';
+    }
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Στάση μάνας: <strong>${a}</strong> (${pa}%) ${diffText(diffA)}, ` +
+      `Στάση Κωσταντή: <strong>${c}</strong> (${pc}%) ${diffText(diffC)}, ` +
+      `Διχασμένοι/ες: <strong>${u}</strong> (${pu}%) ${diffText(diffU)}.`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Στάση μάνας (μετά)', pa, 'antigone'));
+    chartEl.appendChild(makeBarRow('Στάση Κωσταντής (μετά)', pc, 'creon'));
+    chartEl.appendChild(makeBarRow('Διχασμένοι/ες (μετά)', pu, 'unsure'));
+  }
+
+  function makeBarRow(label, perc, cls) {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    const labelEl = document.createElement('div');
+    labelEl.className = 'bar-label';
+    labelEl.textContent = label;
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill ' + cls;
+    fill.style.width = perc + '%';
+
+    const val = document.createElement('div');
+    val.className = 'bar-value';
+    val.textContent = perc + '%';
+
+    track.appendChild(fill);
+    row.appendChild(labelEl);
+    row.appendChild(track);
+    row.appendChild(val);
+    return row;
+  }
+
+  // --- Χρονόμετρο Debate ---
+  let timerInterval = null;
+  let remainingSeconds = 180;
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+    const seconds = (remainingSeconds % 60).toString().padStart(2, '0');
+    document.getElementById('timer-display').textContent = `${minutes}:${seconds}`;
+  }
+
+  function startTimer() {
+    const minutes = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const seconds = parseInt(document.getElementById('timer-seconds').value) || 0;
+    if (!timerInterval && remainingSeconds === 0) {
+      remainingSeconds = minutes * 60 + seconds;
+      updateTimerDisplay();
+    }
+    if (!timerInterval) {
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('timer-status').textContent = 'Τέλος χρόνου!';
+        }
+      }, 1000);
+      document.getElementById('timer-status').textContent = 'Το χρονόμετρο τρέχει...';
+    }
+  }
+
+  function pauseTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timer-status').textContent = 'Παύση.';
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    const minutes = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const seconds = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = minutes * 60 + seconds;
+    updateTimerDisplay();
+    document.getElementById('timer-status').textContent = 'Έτοιμο για έναρξη.';
+  }
+
+  updateTimerDisplay();
+
+  // --- Rubric ---
+  function gatherRoundStats() {
+    const aInputs = document.querySelectorAll('.rubric-input-antigone');
+    const cInputs = document.querySelectorAll('.rubric-input-creon');
+
+    let totalA = 0;
+    let totalC = 0;
+    let countA = 0;
+    let countC = 0;
+
+    aInputs.forEach(input => {
+      const val = parseInt(input.value);
+      if (!isNaN(val)) {
+        totalA += val;
+        countA++;
+      }
+    });
+
+    cInputs.forEach(input => {
+      const val = parseInt(input.value);
+      if (!isNaN(val)) {
+        totalC += val;
+        countC++;
+      }
+    });
+
+    return {
+      totalA,
+      totalC,
+      countA,
+      countC,
+      any: countA > 0 || countC > 0
+    };
+  }
+
+  function updateRubricSummary() {
+    const stats = gatherRoundStats();
+    const summaryEl = document.getElementById('rubric-summary');
+    const fillEl = document.getElementById('rubric-bar-fill');
+    const maxPerSide = 4 * 4;
+
+    if (!stats.any) {
+      summaryEl.innerHTML = '<strong>Σύνοψη rubric:</strong> <span class="muted">Δεν έχουν καταχωριστεί ακόμη βαθμολογίες.</span>';
+      fillEl.style.width = '50%';
+      return;
+    }
+
+    const totalA = stats.totalA;
+    const totalC = stats.totalC;
+    const totalAll = totalA + totalC;
+
+    let winner;
+    if (totalA > totalC) winner = 'Μάνα';
+    else if (totalC > totalA) winner = 'Κωσταντής';
+    else winner = 'Ισοπαλία';
+
+    summaryEl.innerHTML =
+      `<strong>Σύνοψη rubric:</strong> ` +
+      `Συνολική βαθμολογία Μάνας: <strong>${totalA}</strong> / ${maxPerSide} &nbsp;–&nbsp; ` +
+      `Συνολική βαθμολογία Κωσταντή: <strong>${totalC}</strong> / ${maxPerSide}. ` +
+      `<br>Νικητής γύρου (με βάση τη βαθμολογία): <strong>${winner}</strong>.`;
+
+    if (totalAll > 0 && fillEl) {
+      const percentA = (totalA / totalAll) * 100;
+      fillEl.style.width = percentA.toFixed(1) + '%';
+    }
+  }
+
+  function printRound() {
+    const container = document.getElementById('print-summary');
+    const stats = gatherRoundStats();
+
+    let html = '';
+    html += '<h1>Μάνα vs Κωσταντής – Βαθμολογία κριτών/τριών (γύρος debate)</h1>';
+
+    const maxPerSide = 4 * 4;
+    if (!stats.any) {
+      html += '<p>Δεν έχουν καταγραφεί ακόμη βαθμολογίες για τον γύρο.</p>';
+    } else {
+      let winner;
+      if (stats.totalA > stats.totalC) winner = 'Μάνα';
+      else if (stats.totalC > stats.totalA) winner = 'Κωσταντής';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Συνολική εικόνα</h2>';
+      html += `<p>Συνολική βαθμολογία Μάνας: <strong>${stats.totalA}</strong> / ${maxPerSide}.<br>`;
+      html += `Συνολική βαθμολογία Κωσταντή: <strong>${stats.totalC}</strong> / ${maxPerSide}.<br>`;
+      html += `Νικητής γύρου (με βάση τη βαθμολογία): <strong>${winner}</strong>.</p>`;
+
+      const totalAll = stats.totalA + stats.totalC;
+      if (totalAll > 0) {
+        const percentA = (stats.totalA / totalAll) * 100;
+        const percentC = 100 - percentA;
+        html += `<p>Ποσοστό συμμετοχής στη συνολική βαθμολογία: Μάνα ${percentA.toFixed(1)}% – Κωσταντής ${percentC.toFixed(1)}%.</p>`;
+      }
+
+      const criteriaTexts = [
+        'Χρησιμοποίησε η ομάδα συγκεκριμένα χωρία ή στοιχεία από το κείμενο;',
+        'Σύνδεσε τα επιχειρήματα με τη σημερινή πραγματικότητα;',
+        'Τήρησε τους κανόνες σεβασμού απέναντι στον αντίλογο;',
+        'Διατύπωσε σαφές συμπέρασμα / μήνυμα;'
+      ];
+
+      html += '<h2>Αναλυτική βαθμολογία ανά κριτήριο</h2>';
+      html += '<ol>';
+      for (let i = 1; i <= 4; i++) {
+        const a = document.getElementById(`rubric-antigone-${i}`)?.value || '';
+        const c = document.getElementById(`rubric-creon-${i}`)?.value || '';
+        html += `<li><strong>${criteriaTexts[i - 1]}</strong><br>` +
+                `Μάνα: ${a || '—'} / 4 &nbsp;–&nbsp; Κωσταντής: ${c || '—'} / 4</li>`;
+      }
+      html += '</ol>';
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Κάρτες επιχειρημάτων, με τριπλή δομή όπως στο antigone.html ---
+  function addArgumentCard(side) {
+    const containerId = side === 'antigone' ? 'antigone-arguments' : 'creon-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const index = container.querySelectorAll('.arg-card').length + 1;
+
+    const card = document.createElement('div');
+    card.className = 'arg-card';
+
+    const title = document.createElement('div');
+    title.className = 'arg-card-title';
+    title.textContent = `Επιχείρημα ${index}`;
+    card.appendChild(title);
+
+    const t1 = document.createElement('textarea');
+    t1.placeholder = 'Σύντομη διατύπωση επιχειρήματος...';
+    card.appendChild(t1);
+
+    const t2 = document.createElement('textarea');
+    t2.placeholder = 'Στήριξη από το κείμενο (χωρίο, παραφράση)...';
+    card.appendChild(t2);
+
+    const t3 = document.createElement('textarea');
+    t3.placeholder = 'Σύνδεση με σήμερα (π.χ. οικογένεια, ξενιτιά, υπόσχεση)...';
+    card.appendChild(t3);
+
+    container.appendChild(card);
+  }
+
+  // --- Print επιχειρήματα ---
+  function collectArgumentsForPrint(side) {
+    const containerId = side === 'antigone' ? 'antigone-arguments' : 'creon-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return [];
+    const cards = container.querySelectorAll('.arg-card');
+    const data = [];
+    cards.forEach(card => {
+      const fields = card.querySelectorAll('textarea');
+      if (!fields.length) return;
+      const parts = Array.from(fields).map(t => t.value.trim()).filter(v => v);
+      if (parts.length) {
+        data.push(parts.join(' — '));
+      }
+    });
+    return data;
+  }
+
+  function printArguments() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Του νεκρού αδελφού – Τράπεζα Επιχειρημάτων (Μάνα &amp; Κωσταντής)</h1>';
+
+    const antItems = collectArgumentsForPrint('antigone');
+    const creItems = collectArgumentsForPrint('creon');
+
+    if (!antItems.length && !creItems.length) {
+      html += '<p>Δεν έχουν καταγραφεί επιχειρήματα.</p>';
+    } else {
+      if (antItems.length) {
+        html += '<h2>Επιχειρήματα Μάνας</h2><ol>';
+        antItems.forEach(item => {
+          html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+        });
+        html += '</ol>';
+      }
+      if (creItems.length) {
+        html += '<h2>Επιχειρήματα Κωσταντή</h2><ol>';
+        creItems.forEach(item => {
+          html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+        });
+        html += '</ol>';
+      }
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Φράσεις / σενάρια / προφίλ τάξης (ίδια λογική με antigone.html) ---
+  function togglePhraseBank() {
+    const bank = document.getElementById('phrase-bank');
+    const btn = document.getElementById('phrase-bank-toggle');
+    if (!bank || !btn) return;
+    const isHidden = bank.style.display === 'none' || bank.style.display === '';
+    bank.style.display = isHidden ? 'block' : 'none';
+    btn.textContent = isHidden
+      ? '🗣️ Απόκρυψη φράσεων'
+      : '🗣️ Φράσεις για διατύπωση επιχειρημάτων';
+  }
+
+  function printScenarios() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Του νεκρού αδελφού – Σύγχρονα διλήμματα υπόσχεσης και οικογένειας</h1>';
+
+    const scenarioDetails = document.querySelectorAll('details.scenario');
+    if (!scenarioDetails.length) {
+      html += '<p>Δεν έχουν καταγραφεί σενάρια.</p>';
+    } else {
+      scenarioDetails.forEach((det, index) => {
+        const summaryEl = det.querySelector('summary');
+        const title = summaryEl ? summaryEl.textContent.trim() : `Σενάριο ${index + 1}`;
+        const descEls = det.querySelectorAll('.scenario-description');
+
+        let descText = '';
+        descEls.forEach(p => {
+          const t = (p.textContent || '').trim();
+          if (t) {
+            descText += (descText ? ' ' : '') + t;
+          }
+        });
+
+        const antigoneId = det.dataset.antigoneId;
+        const creonId = det.dataset.creonId;
+
+        const antigoneText = antigoneId
+          ? (document.getElementById(antigoneId)?.value || '').trim()
+          : '';
+        const creonText = creonId
+          ? (document.getElementById(creonId)?.value || '').trim()
+          : '';
+
+        html += `<h2>${title}</h2>`;
+        if (descText) {
+          html += `<p>${descText}</p>`;
+        }
+
+        if (index === 3) {
+          const extraDesc = (document.getElementById('scenario4-description')?.value || '').trim();
+          if (extraDesc) {
+            html += '<h3>Περιγραφή σεναρίου από την τάξη</h3>';
+            html += '<p>' + extraDesc.replace(/\n/g, '<br>') + '</p>';
+          }
+        }
+
+        if (antigoneText || creonText) {
+          if (antigoneText) {
+            html += '<h3>Οπτική Μάνας</h3><p>' +
+                    antigoneText.replace(/\n/g, '<br>') + '</p>';
+          }
+          if (creonText) {
+            html += '<h3>Οπτική Κωσταντή</h3><p>' +
+                    creonText.replace(/\n/g, '<br>') + '</p>';
+          }
+        } else {
+          html += '<p><em>Δεν έχουν καταγραφεί ακόμη θέσεις από τις ομάδες.</em></p>';
+        }
+      });
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  function describeLevel(value) {
+    const v = Number(value);
+    if (v <= 20) return 'πολύ χαμηλή';
+    if (v <= 40) return 'μάλλον χαμηλή';
+    if (v <= 60) return 'μέτρια';
+    if (v <= 80) return 'αρκετά υψηλή';
+    return 'πολύ υψηλή';
+  }
+
+  function updateCitizenProfile() {
+    const law = document.getElementById('range-law').value;
+    const conscience = document.getElementById('range-conscience').value;
+    const resistance = document.getElementById('range-resistance').value;
+    const rights = document.getElementById('range-rights').value;
+
+    document.getElementById('val-law').textContent = law;
+    document.getElementById('val-conscience').textContent = conscience;
+    document.getElementById('val-resistance').textContent = resistance;
+    document.getElementById('val-rights').textContent = rights;
+
+    const summary = document.getElementById('citizen-summary');
+
+    const text =
+      `Η τάξη δείχνει να δίνει ${describeLevel(law)} αξία στην τήρηση σοβαρών υποσχέσεων, ` +
+      `και ${describeLevel(conscience)} βαρύτητα στη γνώμη της οικογένειας στις μεγάλες αποφάσεις. ` +
+      `Ο βαθμός στον οποίο η αγάπη των γονιών βιώνεται ως υπερβολική ή πιεστική είναι ` +
+      `${describeLevel(resistance)}, ενώ η επιρροή του φόβου και των ενοχών στις οικογενειακές συγκρούσεις ` +
+      `εμφανίζεται ως ${describeLevel(rights)}.`;
+
+    summary.innerHTML = `<p>${text}</p>`;
+  }
+
+  function computeCitizenPoll() {
+    const dims = [
+      { key: 'law', label: 'Αξία της υπόσχεσης' },
+      { key: 'conscience', label: 'Ρόλος της οικογένειας στις μεγάλες αποφάσεις' },
+      { key: 'resistance', label: 'Αίσθηση γονεϊκής υπερβολής / πίεσης' },
+      { key: 'rights', label: 'Ρόλος φόβου και ενοχών στις συγκρούσεις' }
+    ];
+
+    let summaryText = '';
+
+    dims.forEach(dim => {
+      let total = 0;
+      let weighted = 0;
+      for (let i = 1; i <= 5; i++) {
+        const val = parseInt(document.getElementById(`${dim.key}-${i}`).value) || 0;
+        total += val;
+        weighted += val * i;
+      }
+
+      if (total > 0) {
+        const mean = weighted / total;
+        const sliderVal = Math.round(((mean - 1) / 4) * 100);
+        const clamped = Math.max(0, Math.min(100, sliderVal));
+
+        const rangeEl = document.getElementById('range-' + dim.key);
+        const valEl = document.getElementById('val-' + dim.key);
+        if (rangeEl && valEl) {
+          rangeEl.value = clamped;
+          valEl.textContent = clamped;
+        }
+
+        summaryText += `${dim.label}: μέσος όρος ${mean.toFixed(2)}/5 (N=${total}). `;
+      } else {
+        summaryText += `${dim.label}: δεν καταγράφηκαν απαντήσεις. `;
+      }
+    });
+
+    updateCitizenProfile();
+    const resDiv = document.getElementById('poll-results');
+    resDiv.textContent = summaryText.trim();
+  }
+
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  function printResults() {
+    const container = document.getElementById('print-summary');
+    let html = '';
+
+    html += '<h1>Του νεκρού αδελφού – Αποτελέσματα Δραστηριότητας</h1>';
+
+    const preText = stripHtml(document.getElementById('pre-results').innerHTML || '').trim();
+    if (preText) {
+      html += '<h2>Αρχική ψηφοφορία</h2><p>' + preText + '</p>';
+    }
+
+    const postText = stripHtml(document.getElementById('post-results').innerHTML || '').trim();
+    if (postText) {
+      html += '<h2>Τελική ψηφοφορία</h2><p>' + postText + '</p>';
+    }
+
+    const pollText = (document.getElementById('poll-results').textContent || '').trim();
+    if (pollText) {
+      html += '<h2>Ερωτηματολόγιο – Υπόσχεση, οικογένεια και αποφάσεις</h2><p>' + pollText + '</p>';
+    }
+
+    const citizenText = stripHtml(document.getElementById('citizen-summary').innerHTML || '').trim();
+    if (citizenText) {
+      html += '<h2>Λεκτική σύνοψη προφίλ</h2><p>' + citizenText + '</p>';
+    }
+
+    const classSummaryText = (document.getElementById('class-summary').value || '').trim();
+    if (classSummaryText) {
+      html += '<h2>Συλλογικό συμπέρασμα της τάξης</h2><p>' + classSummaryText.replace(/\n/g, '<br>') + '</p>';
+    }
+
+    const roundStats = gatherRoundStats();
+    if (roundStats.any) {
+      const maxPerSide = 4 * 4;
+      const totalA = roundStats.totalA;
+      const totalC = roundStats.totalC;
+      let winner;
+      if (totalA > totalC) winner = 'Μάνα';
+      else if (totalC > totalA) winner = 'Κωσταντής';
+      else winner = 'Ισοπαλία';
+
+      html += '<h2>Βαθμολογία κριτών/τριών (τελευταίος γύρος)</h2>';
+      html += `<p>Μάνα: ${totalA} / ${maxPerSide}, Κωσταντής: ${totalC} / ${maxPerSide}. ` +
+              `Νικητής γύρου (βάσει rubric): ${winner}.</p>`;
+    }
+
+    const scenarioDetails = document.querySelectorAll('details.scenario');
+    if (scenarioDetails.length) {
+      html += '<h2>Σύγχρονα διλήμματα υπόσχεσης και οικογένειας (σύνοψη)</h2>';
+      scenarioDetails.forEach((det, index) => {
+        const summaryEl = det.querySelector('summary');
+        const title = summaryEl ? summaryEl.textContent.trim() : `Σενάριο ${index + 1}`;
+        const antigoneId = det.dataset.antigoneId;
+        const creonId = det.dataset.creonId;
+
+        const antigoneText = antigoneId
+          ? (document.getElementById(antigoneId)?.value || '').trim()
+          : '';
+        const creonText = creonId
+          ? (document.getElementById(creonId)?.value || '').trim()
+          : '';
+
+        if (antigoneText || creonText) {
+          html += `<h3>${title}</h3>`;
+          if (antigoneText) {
+            html += '<p><strong>Οπτική Μάνας:</strong> ' +
+                    antigoneText.replace(/\n/g, '<br>') + '</p>';
+          }
+          if (creonText) {
+            html += '<p><strong>Οπτική Κωσταντή:</strong> ' +
+                    creonText.replace(/\n/g, '<br>') + '</p>';
+          }
+        }
+      });
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  updateCitizenProfile();
+</script>
+</body>
+</html>
